@@ -36,7 +36,7 @@ const LEVEL_COLORS: Record<SkillItem["level"], string> = {
 };
 
 function PillarIcon({ name }: { name: string }) {
-  const cls = "w-4 h-4 text-indigo-500 dark:text-indigo-400";
+  const cls = "w-4 h-4 text-amber-600 dark:text-amber-400";
   switch (name) {
     case "Code2":
       return <Code2 className={cls} />;
@@ -89,7 +89,7 @@ export function SkillsSection({
   return (
     <div className="space-y-6">
       {/* Intro & Anti-Tutorial-Hell Banner */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 space-y-4">
+      <div className="rounded-2xl border border-[#dfd9ce] dark:border-[#23262f] bg-white dark:bg-[#13151a] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">
@@ -128,9 +128,9 @@ export function SkillsSection({
               type="button"
               onClick={() => setLevelFilter(lvl)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                levelFilter === lvl
-                  ? "bg-indigo-600 text-white border-indigo-600"
-                  : "border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  levelFilter === lvl
+                    ? "bg-[#16161a] dark:bg-emerald-500 text-white dark:text-[#0b0c0f] border-transparent"
+                    : "border-[#dcd6ca] dark:border-[#282c36] text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50"
               }`}
             >
               {lvl === "ALL" ? "All Tracks" : lvl}
@@ -169,7 +169,7 @@ export function SkillsSection({
           return (
             <section
               key={pillar.id}
-              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 overflow-hidden"
+              className="rounded-2xl border border-[#dfd9ce] dark:border-[#23262f] bg-white dark:bg-[#13151a] overflow-hidden"
             >
               <button
                 type="button"

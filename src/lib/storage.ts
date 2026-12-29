@@ -1,15 +1,16 @@
 import { get, put } from "@vercel/blob";
-import type { TrackerState } from "@/types/tracker";
+import type { ChunkTiming, TrackerState } from "@/types/tracker";
 
 const STATE_BLOB_PATH = "command-center/tracker-state-v1.json";
 
 export function createDefaultState(): TrackerState {
   const today = new Date().toISOString().slice(0, 10);
   return {
-    version: 1,
+    version: 2,
     theme: "dark",
     handbookDone: {},
     handbookNotes: {},
+    chunkTimings: {},
     skillsDone: {},
     blueprintDone: {},
     interviewDone: {},
@@ -64,13 +65,32 @@ export function isBlobConfigured(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 }
 
+function sanitizeTimings(raw: unknown): Record<string, ChunkTiming> {
+  if (!raw || typeof raw !== "object") return {};
+  const out: Record<string, ChunkTiming> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (v && typeof v === "object") {
+      const item = v as Partial<ChunkTiming>;
+      out[k] = {
+        startDate: typeof item.startDate === "string" ? item.startDate.slice(0, 10) : "",
+        endDate: typeof item.endDate === "string" ? item.endDate.slice(0, 10) : "",
+        actualMinutes:
+          typeof item.actualMinutes === "number" && Number.isFinite(item.actualMinutes)
+            ? Math.max(0, Math.min(10000, Math.round(item.actualMinutes)))
+            : 0,
+      };
+    }
+  }
+  return out;
+}
+
 export function sanitizeState(raw: unknown): TrackerState {
   const defaults = createDefaultState();
   if (!raw || typeof raw !== "object") return defaults;
   const obj = raw as Partial<TrackerState>;
 
   return {
-    version: 1,
+    version: 2,
     theme: obj.theme === "light" ? "light" : "dark",
     handbookDone:
       obj.handbookDone && typeof obj.handbookDone === "object"
@@ -80,10 +100,9 @@ export function sanitizeState(raw: unknown): TrackerState {
       obj.handbookNotes && typeof obj.handbookNotes === "object"
         ? obj.handbookNotes
         : {},
+    chunkTimings: sanitizeTimings(obj.chunkTimings),
     skillsDone:
-      obj.skillsDone && typeof obj.skillsDone === "object"
-        ? obj.skillsDone
-        : {},
+      obj.skillsDone && typeof obj.skillsDone === "object" ? obj.skillsDone : {},
     blueprintDone:
       obj.blueprintDone && typeof obj.blueprintDone === "object"
         ? obj.blueprintDone
@@ -137,7 +156,6 @@ export async function readTrackerState(): Promise<{
     };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    // If blob simply doesn't exist yet on first visit, return defaults cleanly
     if (
       message.toLowerCase().includes("not found") ||
       message.toLowerCase().includes("404") ||
@@ -152,9 +170,7 @@ export async function readTrackerState(): Promise<{
   }
 }
 
-export async function writeTrackerState(
-  incoming: unknown
-): Promise<{
+export async function writeTrackerState(incoming: unknown): Promise<{
   state: TrackerState;
   storageMode: "vercel-blob" | "ephemeral-default";
 }> {

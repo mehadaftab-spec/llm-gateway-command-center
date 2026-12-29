@@ -171,7 +171,7 @@ export function ToolkitSection({
   return (
     <div className="space-y-6">
       {/* Banner + Sub-navigation */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 space-y-4">
+      <div className="rounded-2xl border border-[#dfd9ce] dark:border-[#23262f] bg-white dark:bg-[#13151a] p-5 sm:p-6 space-y-4">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">
             <Rocket className="w-3.5 h-3.5" />
@@ -207,8 +207,8 @@ export function ToolkitSection({
                 onClick={() => setSubTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                   active
-                    ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                    : "border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    ? "bg-[#16161a] dark:bg-amber-500 text-white dark:text-[#0b0c0f] border-transparent shadow-sm"
+                    : "border-[#dcd6ca] dark:border-[#282c36] text-zinc-700 dark:text-zinc-300 hover:border-amber-500/50"
                 }`}
               >
                 <Icon className="w-4 h-4" />

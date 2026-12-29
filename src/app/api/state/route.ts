@@ -1,11 +1,21 @@
 import { NextResponse } from "next/server";
 import { metric } from "@vercel/functions";
+import { isAuthenticatedRequest } from "@/lib/auth";
 import { readTrackerState, writeTrackerState } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const startedAt = performance.now();
+  const authed = await isAuthenticatedRequest();
+  if (!authed) {
+    metric("tracker.state.read", 1, { outcome: "unauthorized" });
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   try {
     const { state, storageMode } = await readTrackerState();
     metric("tracker.state.read", 1, { outcome: "success", storage: storageMode });
@@ -27,6 +37,15 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const startedAt = performance.now();
+  const authed = await isAuthenticatedRequest();
+  if (!authed) {
+    metric("tracker.state.write", 1, { outcome: "unauthorized" });
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   try {
     const body: unknown = await request.json();
     const { state, storageMode } = await writeTrackerState(body);

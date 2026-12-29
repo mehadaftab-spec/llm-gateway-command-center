@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -12,7 +18,18 @@
   }
 }
 
-/* Custom sleek scrollbars */
+/* Tactile studio dot-grid background */
+.studio-grid {
+  background-image: radial-gradient(rgba(120, 113, 108, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dark .studio-grid {
+  background-image: radial-gradient(rgba(161, 161, 170, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Clean scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -23,10 +40,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.35);
+  background: rgba(120, 113, 108, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.55);
+  background: rgba(120, 113, 108, 0.55);
 }

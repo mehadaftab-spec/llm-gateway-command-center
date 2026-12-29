@@ -1,23 +1,38 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
+import { TrackerProvider } from "@/components/TrackerProvider";
 import "./globals.css";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Smart LLM Gateway · Build Command Center",
+  title: "Mehad's Build Log · Smart LLM Gateway",
   description:
-    "Beginner-friendly step-by-step handbook, skills roadmap, AI prompt blueprint, and persistent Vercel-backed progress tracker for building a production Smart LLM Cost, Semantic Cache & Routing Gateway.",
+    "Private build handbook, skills roadmap, prompt blueprint, chunk timestamps, and Vercel-backed session log for Smart LLM Gateway.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 const themeInitScript = `
@@ -43,14 +58,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${jakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="font-sans antialiased bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen transition-colors duration-200">
-        {children}
+      <body className="font-sans antialiased bg-[#f6f4ee] text-[#16161a] dark:bg-[#0b0c0f] dark:text-[#f4f4f5] studio-grid min-h-screen selection:bg-amber-500/30 transition-colors duration-200">
+        <TrackerProvider>{children}</TrackerProvider>
       </body>
     </html>
   );

@@ -1,6 +1,17 @@
 export type ThemeMode = "dark" | "light";
 
-export type LogCategory = "Project Build" | "Skill Study" | "C++ DSA" | "Backlog Prep" | "Interview Prep";
+export type LogCategory =
+  | "Project Build"
+  | "Skill Study"
+  | "C++ DSA"
+  | "Backlog Prep"
+  | "Interview Prep";
+
+export interface ChunkTiming {
+  startDate: string; // YYYY-MM-DD or ""
+  endDate: string; // YYYY-MM-DD or ""
+  actualMinutes: number; // total minutes spent on this chunk
+}
 
 export interface BuildLogEntry {
   id: string;
@@ -36,6 +47,7 @@ export interface TrackerState {
   theme: ThemeMode;
   handbookDone: Record<string, boolean>;
   handbookNotes: Record<string, string>;
+  chunkTimings: Record<string, ChunkTiming>;
   skillsDone: Record<string, boolean>;
   blueprintDone: Record<string, boolean>;
   interviewDone: Record<string, boolean>;
@@ -52,7 +64,6 @@ export interface ProjectChunk {
   title: string;
   estMinutes: number;
   difficulty: "Beginner" | "Intermediate" | "Stretch";
-  // Section 1: Beginner Handbook fields
   whatIsImplemented: string;
   beginnerExplanation: string;
   cppAnalogy?: string;
@@ -60,7 +71,6 @@ export interface ProjectChunk {
   miniSteps: string[];
   verifyCommand: string;
   commonPitfall: string;
-  // Section 3: Technical Prompt Blueprint fields
   architectureSpec: string;
   buzzwords: string[];
   acceptanceCriteria: string[];
@@ -75,7 +85,7 @@ export interface ProjectPhase {
   subtitle: string;
   goal: string;
   weekTarget: string;
-  accentColor: "indigo" | "cyan" | "emerald" | "amber" | "violet" | "rose" | "sky";
+  accentColor: "sky" | "indigo" | "cyan" | "emerald" | "amber" | "violet" | "rose";
   chunks: ProjectChunk[];
 }
 
@@ -84,10 +94,14 @@ export interface SkillItem {
   name: string;
   usedInPhase: string;
   estTime: string;
-  level: "Core Foundation" | "Backend & Systems" | "Data & ML" | "Production & Cloud";
+  level:
+    | "Core Foundation"
+    | "Backend & Systems"
+    | "Data & ML"
+    | "Production & Cloud";
   whyItMatters: string;
   cppBridge?: string;
-  stopRule: string; // 20/80 rule: exact point to stop watching tutorials and start coding
+  stopRule: string;
 }
 
 export interface SkillPillar {
